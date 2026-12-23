@@ -1,6 +1,6 @@
 # Open Cowboy
 
-An unofficial, 100% offline, open-source Android companion app for **Cowboy** electric bikes. Connects directly to your bike over Bluetooth Low Energy (Nordic UART + Modbus RTU)—no cloud account, no subscription, and no third-party BLE bloat.
+An unofficial, 100% offline, open-source **Android & iOS** companion app for **Cowboy** electric bikes. Connects directly to your bike over Bluetooth Low Energy (Nordic UART + Modbus RTU)—no cloud account, no subscription, and no third-party BLE bloat.
 
 > **Disclaimer:** Open Cowboy is an independent community project and is not affiliated with, endorsed by, or sponsored by Cowboy SA. Speed-limit and field-weakening tuning features are intended for private/off-road use only; you are solely responsible for complying with local e-bike laws and regulations.
 
@@ -35,12 +35,20 @@ All Cowboy generations share the same BLE GATT services (`6E400001` Nordic UART 
 3. Close the official Cowboy app (the bike only allows one active BLE connection at a time), then open **Open Cowboy** and select your bike on the **Bike** tab.
 
 ### Option 2: Build from Source
-Requires **JDK 17** and **Android SDK 35** (`minSdk = 26`, Android 8.0+):
 
+**Android** (requires JDK 17 & Android SDK 35, `minSdk = 26`):
 ```bash
 cd android
 ./gradlew testDebugUnitTest assembleDebug
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk
+```
+
+**iOS** (requires macOS, Xcode 15+, iOS 16+ — or download the unsigned `open-cowboy-v*.ipa` from [**Releases**](../../releases) and sideload via AltStore / SideStore / Sideloadly):
+```bash
+cd ios
+brew install xcodegen
+xcodegen generate
+open OpenCowboy.xcodeproj
 ```
 
 ## License

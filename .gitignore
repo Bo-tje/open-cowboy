@@ -2,8 +2,11 @@
 *.apk
 *.aab
 *.ap_
+*.ipa
 *.dex
 *.class
+Payload/
+*.xcodeproj/
 
 # Gradle / Android local files
 .gradle/
