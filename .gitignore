@@ -5,6 +5,8 @@
 *.ipa
 *.dex
 *.class
+*.jks
+*.keystore
 Payload/
 *.xcodeproj/
 
