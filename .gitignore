@@ -1,0 +1,19 @@
+# Built & third-party binaries
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Gradle / Android local files
+.gradle/
+.kotlin/
+**/build/
+local.properties
+captures/
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

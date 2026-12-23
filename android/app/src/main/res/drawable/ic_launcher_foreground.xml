@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle outer ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,22 A32,32 0 1,1 53.99,22 Z"
+        android:strokeWidth="2.5"
+        android:strokeColor="#334ADE80" />
+    <!-- Minimalist C-arc speedometer gauge -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,74 A28,28 0 1,1 74,74"
+        android:strokeWidth="6"
+        android:strokeColor="#FF4ADE80"
+        android:strokeLineCap="round" />
+    <!-- Center bolt mark -->
+    <path
+        android:fillColor="#FFF8FAFC"
+        android:pathData="M57,38 L45,56 L53,56 L51,70 L63,52 L55,52 Z" />
+</vector>
