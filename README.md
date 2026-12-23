@@ -30,7 +30,7 @@ All Cowboy generations share the same BLE GATT services (`6E400001` Nordic UART 
 ## Getting Started
 
 ### Option 1: Install Prebuilt APK (Easiest)
-1. Download the latest `app-debug.apk` from the [**Releases**](../../releases) page on your Android phone and install it (allow "Install unknown apps" if prompted).
+1. Download the latest `open-cowboy-v*.apk` from the [**Releases**](../../releases) page on your Android phone and install it (allow "Install unknown apps" if prompted).
 2. Pair your Cowboy bike in your Android phone's **Bluetooth settings** first (using your bike's pairing passkey).
 3. Close the official Cowboy app (the bike only allows one active BLE connection at a time), then open **Open Cowboy** and select your bike on the **Bike** tab.
 
