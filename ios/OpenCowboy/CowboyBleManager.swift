@@ -211,11 +211,12 @@ final class CowboyBleManager: NSObject, ObservableObject {
 
     func applyPreset(_ preset: RidePreset, saveToFlash: Bool) async -> Bool {
         var ok = await writeRaw(slave: CowboyRegisters.slaveMotor, address: CowboyRegisters.motorSpeedMode.address, rawValue: preset.speedMode, logFrames: true)
-        ok = ok && (await writeRegister(CowboyRegisters.motorSpeedLimit, physicalValue: preset.speedLimitKmh, logFrames: true))
-        ok = ok && (await writeRegister(CowboyRegisters.motorFieldWeakening, physicalValue: preset.fieldWeakeningPct, logFrames: true))
+        if ok { ok = await writeRegister(CowboyRegisters.motorSpeedLimit, physicalValue: preset.speedLimitKmh, logFrames: true) }
+        if ok { ok = await writeRegister(CowboyRegisters.motorFieldWeakening, physicalValue: preset.fieldWeakeningPct, logFrames: true) }
         let rawPower = Modbus.encode(preset.powerMapPct, scale: 40.96)
         for addr: UInt16 in 0x009D...0x00A4 {
-            ok = ok && (await writeRaw(slave: CowboyRegisters.slaveMotor, address: addr, rawValue: rawPower))
+            if !ok { break }
+            ok = await writeRaw(slave: CowboyRegisters.slaveMotor, address: addr, rawValue: rawPower)
         }
         if ok && saveToFlash { ok = await storeMotorFlash() }
         appendLog("PRESET \(preset.name) -> \(ok)")
