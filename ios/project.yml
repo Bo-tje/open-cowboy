@@ -35,3 +35,13 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  OpenCowboy:
+    build:
+      targets:
+        OpenCowboy: all
+        OpenCowboyTests: [test]
+    test:
+      targets:
+        - OpenCowboyTests

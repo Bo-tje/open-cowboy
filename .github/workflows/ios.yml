@@ -29,8 +29,18 @@ jobs:
 
       - name: Run unit tests (iOS Simulator)
         run: |
-          DEST=$(xcodebuild -project OpenCowboy.xcodeproj -scheme OpenCowboy -showdestinations | grep "platform:iOS Simulator" | grep "iPhone" | head -n 1 | sed -E 's/.*id:([^,}]+).*/\1/' | tr -d ' ')
-          xcodebuild test -project OpenCowboy.xcodeproj -scheme OpenCowboy -destination "id=$DEST" CODE_SIGNING_ALLOWED=NO
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)['devices']
+          for rt, devs in sorted(data.items(), reverse=True):
+              if 'iOS' in rt:
+                  for d in devs:
+                      if d.get('isAvailable') and 'iPhone' in d.get('name', ''):
+                          print(d['udid'])
+                          sys.exit(0)
+          ")
+          echo "Using simulator UDID: $UDID"
+          xcodebuild test -project OpenCowboy.xcodeproj -scheme OpenCowboy -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO
 
       - name: Build unsigned iOS IPA
         run: |
